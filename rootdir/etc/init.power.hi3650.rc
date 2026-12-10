@@ -2,7 +2,8 @@ on early-init
     # row: cold app launches stay at idle speed under a 1.5GB background
     # write (cfq ~2x slower, bfq ~1.6x); also the fastest writer of the four.
     write /sys/block/mmcblk0/queue/scheduler row
-    write /sys/block/mmcblk0/bdi/read_ahead_kb 2048
+    # Readahead stays at the kernel's 128KB: files opened during boot keep
+    # their readahead window, and 2MB doubled eMMC reads under memory pressure.
     
 on init
     # CPU
@@ -258,8 +259,9 @@ on init
     chmod 0644 /dev/blkio/top-app/tasks
     
 on property:sys.boot_completed=1
-    # Keep boot-time prefetch large; limit steady-state file-cache refaults.
-    write /sys/block/mmcblk0/bdi/read_ahead_kb 128
+    # Swap anon out to ~320MB free while the CPU idles, so launches skip
+    # direct reclaim.
+    write /sys/kernel/rcc/enable 1
 
     # Scale down between frames instead of forcing a permanent 650MHz floor.
     # Keep hispeed and compute boosts for active GPU work.
