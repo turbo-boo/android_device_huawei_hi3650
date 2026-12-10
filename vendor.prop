@@ -70,6 +70,8 @@ lockscreen.rot_override=true
 # Gralloc
 ro.config.mmu_en=1
 persist.smart_pool=1
+# RGBA_FP16, RGBA_1010102: the HWC cannot compose them and stops presenting
+ro.vendor.gralloc.unsupported_formats=0x16,0x2b
 
 # Graphics
 ro.hwui.render_ahead=20
