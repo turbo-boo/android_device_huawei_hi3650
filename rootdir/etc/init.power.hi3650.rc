@@ -257,6 +257,10 @@ on init
     chmod 0644 /dev/blkio/system-background/tasks
     chmod 0644 /dev/blkio/key-background/tasks
     chmod 0644 /dev/blkio/top-app/tasks
+
+    # AOSP's weight 10 starves background reads on the SD card for 5-7 s;
+    # 40 keeps foreground tails equally short with ~1-2 s worst case.
+    write /dev/blkio/background/blkio.bfq.weight 40
     
 on property:sys.boot_completed=1
     # Swap anon out to ~320MB free while the CPU idles, so launches skip
