@@ -134,4 +134,8 @@
          code from eMMC (~800 major faults/s). 300MB keeps ~600MB available.
          Lower levels scale proportionally. -->
     <integer name="config_lowMemoryKillerMinFreeKbytesAbsolute">307200</integer>
+
+    <!-- Twice the 3-framebuffer default: kswapd starts earlier, halving
+         direct reclaim (zstd compression in the allocating thread). -->
+    <integer name="config_extraFreeKbytesAbsolute">96000</integer>
 </resources>

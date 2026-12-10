@@ -50,11 +50,13 @@ on init
     
     # Setup zram
     write /proc/sys/vm/page-cluster 0
-    # Prefer zram over dropping page cache: refaulting app code from eMMC
-    # stalls far longer than decompressing anon pages.
-    write /proc/sys/vm/swappiness 100
-    write /proc/sys/vm/dirty_ratio 20
-    write /proc/sys/vm/dirty_background_ratio 10
+    # Prefer zram over dropping page cache: refaulting app code from eMMC/SD
+    # stalls far longer than decompressing anon pages (200 thrashes zram).
+    write /proc/sys/vm/swappiness 160
+    # Cap unwritten data at 96MB: at SD-card speed (~20MB/s) the ratio-based
+    # limit let ~200MB of dirty pages sit unreclaimable during downloads.
+    write /proc/sys/vm/dirty_background_bytes 33554432
+    write /proc/sys/vm/dirty_bytes 100663296
     write /proc/sys/vm/vfs_cache_pressure 80
     write /proc/sys/vm/min_free_kbytes 48576
     # zstd (level 3, page-sized params): ~30% smaller than lz4 on real app
