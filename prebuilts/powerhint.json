@@ -116,7 +116,7 @@
         },
         {
             "Name": "TA_uClampBoost",
-            "Path": "/dev/cpuset/top-app/uclamp.min",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
             "Values": [
                 "0",
                 "10",
