@@ -273,6 +273,9 @@ on property:sys.boot_completed=1
     write /sys/class/devfreq/gpufreq/mali_ondemand/animation_boost_freq 650000000
     write /sys/class/devfreq/gpufreq/mali_ondemand/cl_boost_freq 650000000
     write /sys/class/devfreq/gpufreq/mali_ondemand/hispeed_freq 650000000
+
+    # The DDR driver pins the latency vote to the top OPP during boot; release it.
+    write /sys/class/devfreq/ddrfreq_latency/min_freq 0
     
     # lmkd sets adj/minfree from ActivityManager
     # (config_lowMemoryKillerMinFreeKbytesAbsolute). Those levels are low so
